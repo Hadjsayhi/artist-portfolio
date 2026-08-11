@@ -1,8 +1,12 @@
 @import "tailwindcss";
 
+/* ========================================
+   GLOBAL
+======================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fbfaf8;
+  --foreground: #111111;
 }
 
 @theme inline {
@@ -12,15 +16,1730 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+
+/* ========================================
+   HEADER / NAVIGATION
+======================================== */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 32px 40px;
+
+  position: relative;
+  z-index: 10;
+
+  border-bottom: 1px solid rgba(17, 17, 17, 0.15);
+}
+
+.artist-name {
+  text-decoration: none;
+  color: inherit;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+
+.main-nav {
+  display: flex;
+  gap: 30px;
+}
+
+.main-nav a {
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+}
+
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.25s ease;
+}
+
+.main-nav a:hover::after {
+  width: 100%;
+}
+
+/* ========================================
+   HOME
+======================================== */
+
+.home {
+  width: 100%;
+}
+
+
+/* ========================================
+   HOME HERO
+======================================== */
+
+.home-hero {
+  min-height: calc(100vh - 80px);
+
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+
+  gap: 7vw;
+
+  padding: 50px 6vw 100px;
+}
+
+.home-hero-text {
+  align-self: center;
+}
+
+.artist-type {
+  margin: 0 0 26px;
+
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.home-hero-text h1 {
+  margin: 0;
+
+  font-size: clamp(50px, 6.2vw, 94px);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+}
+
+.hero-description {
+  max-width: 320px;
+
+  margin: 32px 0 22px;
+
+  font-size: 14px;
+  line-height: 1.7;
+
+  opacity: 0.65;
+}
+
+.works-link {
+  display: inline-block;
+
+  color: inherit;
+  text-decoration: none;
+
+  font-size: 12px;
+
+  transition: opacity 0.2s ease;
+}
+
+.works-link:hover {
+  opacity: 0.45;
+}
+
+
+/* ========================================
+   HOME HERO CAROUSEL
+======================================== */
+
+.hero-carousel {
+  width: min(700px, 100%);
+  justify-self: end;
+}
+
+.hero-carousel-stage {
+  position: relative;
+  width: 100%;
+  height: min(72vh, 760px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-carousel-artwork {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hero-carousel-artwork img {
+  object-fit: contain;
+}
+
+.hero-carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+
+  width: 40px;
+  height: 40px;
+
+  border: 0;
+  background: transparent;
+  color: #111111;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font: inherit;
+  font-size: 20px;
+
+  cursor: pointer;
+
+  opacity: 0.18;
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+.hero-carousel-arrow-left {
+  left: 12px;
+}
+.hero-carousel-stage:hover .hero-carousel-arrow {
+  opacity: 0.7;
+}
+
+.hero-carousel-arrow-right {
+  right: 12px;
+}
+
+
+
+.hero-carousel-arrow-left:hover {
+  transform: translate(-4px, -50%);
+}
+
+.hero-carousel-arrow-right:hover {
+  transform: translate(4px, -50%);
+}
+
+.hero-carousel-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 30px;
+  margin-top: 12px;
+}
+
+.hero-carousel-info > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hero-carousel-title {
+  color: inherit;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.hero-carousel-collection {
+  color: inherit;
+  text-decoration: none;
+  font-size: 10px;
+  opacity: 0.6;
+}
+
+.hero-carousel-title:hover,
+.hero-carousel-collection:hover {
+  opacity: 0.55;
+}
+
+.hero-carousel-counter {
+  font-size: 10px;
+  opacity: 0.55;
+}
+
+
+/* ========================================
+   SELECTED COLLECTIONS
+======================================== */
+
+.selected-collections {
+  padding: 110px 6vw 120px;
+}
+
+.selected-collections-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 55px;
+}
+
+.selected-collections-header p {
+  margin: 0;
+
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.selected-collections-header a {
+  color: inherit;
+  text-decoration: none;
+
+  font-size: 12px;
+}
+
+.selected-collections-header a:hover {
+  opacity: 0.5;
+}
+
+
+/* ========================================
+   COLLECTION CARDS
+======================================== */
+
+.home-collections {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 42px 30px;
+}
+
+.home-collection {
+  margin: 0;
+}
+
+.home-collection-link {
+  display: block;
+
+  height: 100%;
+
+  color: inherit;
+  text-decoration: none;
+
+  border: 1px solid rgba(17, 17, 17, 0.14);
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.home-collection-link:hover {
+  transform: translateY(-5px);
+
+  border-color: rgba(17, 17, 17, 0.45);
+}
+
+
+/* COLLECTION IMAGE */
+.home-collection-image {
+  overflow: hidden;
+
+  aspect-ratio: 4 / 5;
+}
+
+.home-collection-image img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+
+  transition:
+    transform 0.55s ease,
+    opacity 0.3s ease;
+}
+
+.home-collection-link:hover img {
+  transform: scale(1.035);
+}
+
+.home-collection-image img {
+  width: 100%;
+  height: auto;
+
+  display: block;
+
+  transition:
+    transform 0.6s ease,
+    opacity 0.3s ease;
+}
+
+.home-collection-link:hover img {
+  transform: scale(1.015);
+  opacity: 0.92;
+}
+
+
+/* COLLECTION INFO */
+
+.home-collection-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 20px;
+
+  padding: 16px 16px 18px;
+}
+.home-collection-info h2 {
+  margin: 0;
+
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.home-collection-info span {
+  font-size: 10px;
+
+  opacity: 0.55;
+
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.home-collection-link:hover .home-collection-info span {
+  transform: translateX(4px);
+  opacity: 1;
+}
+
+/* ========================================
+   HOME ABOUT
+======================================== */
+.home-about {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+
+  gap: 70px;
+
+  padding: 90px 6vw 100px;
+
+  border-top: 1px solid rgba(17, 17, 17, 0.15);
+}
+.home-about > p {
+  margin: 0;
+
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.home-about > div {
+  max-width: 850px;
+}
+
+.home-about h2 {
+   margin: 0 0 28px;
+
+  font-size: clamp(32px, 4vw, 60px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.home-about a {
+  color: inherit;
+  text-decoration: none;
+
+  font-size: 12px;
+}
+
+.home-about a:hover {
+  opacity: 0.5;
+}
+
+
+/* ========================================
+   HOME — MOBILE
+======================================== */
+
+@media (max-width: 650px) {
+
+  .home-hero {
+    min-height: auto;
+
+    grid-template-columns: 1fr;
+
+    gap: 60px;
+
+    padding: 60px 18px 90px;
+  }
+
+  .home-hero-text h1 {
+    font-size: clamp(50px, 16vw, 76px);
+  }
+
+  .home-hero-artwork {
+    width: 100%;
+  }
+
+
+.hero-carousel {
+  width: 100%;
+}
+
+.hero-carousel-stage {
+  height: 54vh;
+  min-height: 380px;
+}
+
+.hero-carousel-arrow {
+  width: 36px;
+  height: 36px;
+  font-size: 14px;
+}
+
+.hero-carousel-arrow-left {
+  left: 6px;
+}
+
+.hero-carousel-arrow-right {
+  right: 6px;
+}
+
+.hero-carousel-title {
+  font-size: 11px;
+}
+
+.hero-carousel-collection,
+.hero-carousel-counter {
+  font-size: 9px;
+}
+  /* ABOUT */
+
+  .home-about {
+    grid-template-columns: 1fr;
+
+    gap: 50px;
+
+    padding: 100px 18px;
+  }
+
+  .home-about h2 {
+    font-size: 38px;
+  }
+}
+/* =========================
+   GALLERY / WORKS
+========================= */
+
+.gallery-page {
+  padding: 80px 40px 140px;
+}
+
+.gallery-header {
+  margin-bottom: 90px;
+}
+
+.gallery-header > p {
+  margin: 0 0 18px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.gallery-header h1 {
+  margin: 0;
+  font-size: clamp(36px, 5vw, 72px);
+  font-weight: 400;
+}
+
+/* 4 έργα ανά σειρά */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: 46px;
+  row-gap: 100px;
+  align-items: start;
+}
+
+/* Κάθε έργο */
+.gallery-item {
+  width: 100%;
+}
+
+/* Εικόνα */
+.gallery-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Μικρές μετατοπίσεις για moodboard feeling */
+.gallery-item:nth-child(4n + 2) {
+  margin-top: 55px;
+}
+
+.gallery-item:nth-child(4n + 3) {
+  margin-top: 15px;
+}
+
+.gallery-item:nth-child(4n + 4) {
+  margin-top: 80px;
+}
+
+/* Πληροφορίες έργου */
+.gallery-item-info {
+  margin-top: 14px;
+}
+
+.gallery-item-info h2 {
+  margin: 0 0 5px;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.gallery-item-info p {
+  margin: 0;
+  font-size: 11px;
+  opacity: 0.55;
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1000px) {
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 28px;
+    row-gap: 70px;
+  }
+
+  .gallery-item:nth-child(4n + 2),
+  .gallery-item:nth-child(4n + 3),
+  .gallery-item:nth-child(4n + 4) {
+    margin-top: 0;
+  }
+
+  .gallery-item:nth-child(3n + 2) {
+    margin-top: 45px;
+  }
+
+  .gallery-item:nth-child(3n + 3) {
+    margin-top: 15px;
+  }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 650px) {
+  .gallery-page {
+    padding: 42px 16px 40px;
+  }
+
+  .gallery-header {
+    margin-bottom: 36px;
+  }
+
+  .gallery-header > p {
+    margin-bottom: 10px;
+    font-size: 9px;
+  }
+
+  .gallery-header h1 {
+    font-size: 32px;
+    line-height: 1;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+    row-gap: 28px;
+  }
+
+  .gallery-item:nth-child(n) {
+    margin-top: 0;
+  }
+
+  .gallery-item:nth-child(even) {
+    margin-top: 18px;
+  }
+
+  .gallery-item-info {
+    margin-top: 7px;
+  }
+
+  .gallery-item-info h2 {
+    margin-bottom: 2px;
+    font-size: 10px;
+    line-height: 1.2;
+  }
+
+  .gallery-item-info p {
+    font-size: 8px;
+  }
+}
+
+/* ========================================
+   ABOUT
+======================================== */
+
+.about-page {
+  padding: 80px 40px 140px;
+}
+
+.about-header {
+  max-width: 900px;
+  margin-bottom: 70px;
+}
+
+.about-label,
+.section-label {
+  margin: 0 0 18px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.about-header h1 {
+  margin: 0 0 14px;
+  font-size: clamp(40px, 5vw, 72px);
+  font-weight: 400;
+}
+
+.about-location {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.65;
+}
+
+
+/* ABOUT NAVIGATION */
+
+.about-nav {
+  display: flex;
+  gap: 32px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #d8d8d8;
+  margin-bottom: 100px;
+}
+
+.about-nav a {
+  color: inherit;
+  text-decoration: none;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+
+/* ABOUT SECTIONS */
+
+.about-section {
+  max-width: 1100px;
+  padding: 80px 0;
+  border-bottom: 1px solid #e4e4e4;
+}
+
+.about-text {
+  max-width: 760px;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.about-text p {
+  margin: 0 0 28px;
+}
+
+.artist-statement {
+  margin-top: 50px !important;
+  font-size: 24px;
+  line-height: 1.5;
+}
+
+.about-subtitle {
+  margin: 0 0 50px;
+  font-size: 28px;
+  font-weight: 400;
+}
+
+.exhibitions-subtitle {
+  margin-top: 80px;
+}
+
+
+/* CV ENTRIES */
+
+.about-entry {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 40px;
+  padding: 28px 0;
+}
+
+.about-entry > span {
+  font-size: 13px;
+  opacity: 0.55;
+}
+
+.about-entry h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.about-entry p {
+  margin: 4px 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ========================================
+   CONTACT
+======================================== */
+
+.contact-page {
+  min-height: calc(100vh - 80px);
+  padding: 100px 6vw 160px;
+}
+
+.contact-intro {
+  max-width: 1000px;
+  margin-bottom: 140px;
+}
+
+.contact-label {
+  margin: 0 0 30px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.contact-intro h1 {
+  margin: 0;
+  font-size: clamp(70px, 10vw, 150px);
+  font-weight: 400;
+  line-height: 0.82;
+  letter-spacing: -0.055em;
+}
+
+.contact-text {
+  max-width: 480px;
+  margin: 60px 0 0;
+  font-size: 16px;
+  line-height: 1.7;
+  opacity: 0.65;
+}
+
+
+/* CONTACT LINKS */
+
+.contact-links {
+  border-top: 1px solid rgba(17, 17, 17, 0.18);
+}
+
+.contact-link {
+  display: grid;
+  grid-template-columns: 180px 1fr auto;
+  align-items: center;
+  gap: 40px;
+
+  padding: 28px 0;
+
+  color: inherit;
+  text-decoration: none;
+
+  border-bottom: 1px solid rgba(17, 17, 17, 0.18);
+
+  transition: opacity 0.2s ease;
+}
+
+.contact-link > span:first-child {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  opacity: 0.5;
+}
+
+.contact-link strong {
+  font-size: clamp(18px, 2vw, 28px);
+  font-weight: 400;
+}
+
+.contact-arrow {
+  font-size: 20px;
+}
+
+.contact-link:hover {
+  opacity: 0.45;
+}
+
+
+/* ========================================
+   CONTACT MOBILE
+======================================== */
+
+@media (max-width: 650px) {
+
+  .contact-page {
+    padding: 70px 18px 110px;
+  }
+
+  .contact-intro {
+    margin-bottom: 90px;
+  }
+
+  .contact-intro h1 {
+    font-size: clamp(65px, 22vw, 100px);
+  }
+
+  .contact-text {
+    margin-top: 45px;
+    font-size: 15px;
+  }
+
+  .contact-link {
+    grid-template-columns: 1fr auto;
+    gap: 8px 20px;
+
+    padding: 24px 0;
+  }
+
+  .contact-link > span:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .contact-link strong {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.site-footer {
+  margin-top: 0;
+
+  padding: 32px 40px 24px;
+
+  border-top: 1px solid rgba(17, 17, 17, 0.15);
+
+  display: grid;
+  grid-template-columns: 1fr auto;
+
+  gap: 24px;
+}
+
+.footer-name p {
+  margin: 0;
+}
+
+.footer-name p:first-child {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.footer-name p:last-child {
+  font-size: 12px;
+  opacity: 0.55;
+}
+
+.footer-links {
+  display: flex;
+  gap: 24px;
+}
+
+.footer-links a {
+  text-decoration: none;
+  font-size: 12px;
+  transition: opacity 0.2s ease;
+}
+
+.footer-links a:hover {
+  opacity: 0.55;
+}
+
+.footer-copyright {
+  grid-column: 1 / -1;
+
+  margin: 12px 0 0;
+  font-size: 11px;
+  opacity: 0.45;}
+  /* ========================================
+   FOOTER — MOBILE
+======================================== */
+
+@media (max-width: 650px) {
+  .site-footer {
+    margin-top: 45px;
+    padding: 30px 16px 20px;
+    gap: 28px;
+  }
+
+  .footer-name p:first-child {
+    font-size: 13px;
+    margin-bottom: 5px;
+  }
+
+  .footer-name p:last-child {
+    font-size: 10px;
+  }
+
+  .footer-links {
+    gap: 16px;
+  }
+
+  .footer-links a {
+    font-size: 10px;
+  }
+
+  .footer-copyright {
+    margin-top: 14px;
+    font-size: 8px;
+  }
+}
+/* ========================================
+   COLLECTION PAGE
+======================================== */
+
+.collection-page {
+  padding: 70px 40px 140px;
+}
+
+.collection-header {
+  max-width: 850px;
+  margin-bottom: 110px;
+}
+
+.back-to-gallery {
+  display: inline-block;
+  margin-bottom: 80px;
+  text-decoration: none;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.collection-label {
+  margin: 0 0 18px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.collection-header h1 {
+  margin: 0;
+  font-size: clamp(52px, 7vw, 100px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.collection-count {
+  margin: 22px 0 0;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.collection-description {
+  max-width: 650px;
+  margin: 45px 0 0;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: 40px;
+  row-gap: 90px;
+  align-items: start;
+}
+
+.collection-artwork img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.collection-artwork p {
+  margin: 12px 0 0;
+  font-size: 12px;
+}
+
+.collection-artwork:nth-child(4n + 2) {
+  margin-top: 45px;
+}
+
+.collection-artwork:nth-child(4n + 4) {
+  margin-top: 75px;
+}
+
+@media (max-width: 650px) {
+
+  .collection-page {
+  padding: 12px 16px 30px;
+}
+
+  .collection-header {
+    margin-bottom: 42px;
+  }
+
+  .back-to-gallery {
+  margin-bottom: 28px;
+  font-size: 10px;
+}
+
+  .collection-label {
+    margin-bottom: 12px;
+    font-size: 9px;
+  }
+
+  .collection-header h1 {
+    font-size: 46px;
+    line-height: 0.95;
+  }
+
+  .collection-count {
+    margin-top: 16px;
+    font-size: 10px;
+  }
+
+  .collection-description {
+    margin-top: 28px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 14px;
+    row-gap: 30px;
+    align-items: start;
+  }
+
+  .collection-artwork:nth-child(n) {
+    margin-top: 0;
+  }
+
+  .collection-artwork:nth-child(even) {
+    margin-top: 22px;
+  }
+
+  .collection-artwork p {
+    margin-top: 7px;
+    font-size: 10px;
+    line-height: 1.25;
+  }
+
+  body:has(.collection-page) .site-footer {
+    margin-top: 0;
+  }
+  /* ========================================
+   COLLECTION SWITCHER
+======================================== */
+
+.collection-switcher {
+  margin-top: 120px;
+  padding: 45px 0;
+
+  border-top: 1px solid rgba(17, 17, 17, 0.15);
+  border-bottom: 1px solid rgba(17, 17, 17, 0.15);
+
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+
+  align-items: center;
+
+  gap: 40px;
+}
+
+
+/* LEFT / RIGHT */
+
+.collection-switcher-side a {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 16px;
+
+  color: inherit;
+  text-decoration: none;
+}
+
+.collection-switcher-next {
+  text-align: right;
+}
+
+.collection-switcher-next a {
+  justify-content: flex-end;
+  float: right;
+}
+
+
+.collection-switcher-side div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.collection-switcher-side small {
+  font-size: 9px;
+
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+
+  opacity: 0.45;
+}
+
+.collection-switcher-side strong {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+
+/* CIRCLE */
+
+.collection-switcher-arrow {
+  width: 48px;
+  height: 48px;
+
+  flex-shrink: 0;
+
+  border: 1px solid #111111;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 18px;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.collection-switcher-side a:hover
+.collection-switcher-arrow {
+  background: #111111;
+  color: #f7f6f2;
+}
+
+
+/* CENTER */
+
+.collection-switcher-center {
+  text-align: center;
+}
+
+.collection-switcher-center a {
+  color: inherit;
+  text-decoration: none;
+
+  font-size: 9px;
+
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+
+  opacity: 0.5;
+}
+
+.collection-switcher-center a:hover {
+  opacity: 1;
+}
+}
+/* ========================================
+   COLLECTION SWITCHER — MOBILE
+======================================== */
+
+@media (max-width: 650px) {
+
+  .collection-switcher {
+    margin-top: 45px;
+
+    padding: 22px 0 18px;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 18px 8px;
+  }
+
+
+  /* PREVIOUS / NEXT */
+
+  .collection-switcher-side a {
+    gap: 7px;
+  }
+
+  .collection-switcher-arrow {
+    width: 34px;
+    height: 34px;
+
+    font-size: 13px;
+  }
+
+  .collection-switcher-side small {
+    font-size: 5px;
+  }
+
+  .collection-switcher-side strong {
+    font-size: 9px;
+  }
+
+
+  /* ALL COLLECTIONS */
+
+  .collection-switcher-center {
+    grid-column: 1 / -1;
+    grid-row: 2;
+
+    margin-top: 8px;
+  }
+
+  .collection-switcher-center a {
+    font-size: 6px;
+  }
+}
+/* ========================================
+   SINGLE ARTWORK — ONE SCREEN
+======================================== */
+
+.artwork-page-single {
+  height: calc(100svh - 79px - 52px);
+  display: grid;
+  grid-template-rows:
+    minmax(0, 1fr)
+    auto
+    auto;
+  overflow: hidden;
+}
+
+
+/* ========================================
+   ARTWORK VIEWER
+======================================== */
+
+.single-artwork-viewer {
+  position: relative;
+  min-height: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 18px 90px 10px;
+}
+
+.single-artwork-image {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.single-artwork-image img {
+  object-fit: contain;
+}
+
+
+/* PREVIOUS / NEXT ARTWORK */
+
+.single-artwork-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 50px;
+  height: 50px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: inherit;
+  text-decoration: none;
+
+  font-size: 28px;
+
+  z-index: 5;
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.single-artwork-arrow-left {
+  left: 22px;
+}
+
+.single-artwork-arrow-right {
+  right: 22px;
+}
+
+.single-artwork-arrow:hover {
+  opacity: 0.45;
+}
+
+.single-artwork-arrow-left:hover {
+  transform: translate(-5px, -50%);
+}
+
+.single-artwork-arrow-right:hover {
+  transform: translate(5px, -50%);
+}
+
+
+/* ========================================
+   ARTWORK TITLE + DESCRIPTION
+======================================== */
+
+.single-artwork-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  gap: 18px;
+
+  padding: 6px 6vw 10px;
+}
+
+.single-artwork-title,
+.single-artwork-description {
+  min-height: 92px;
+
+  padding: 12px 14px;
+
+  border: 1px solid rgba(17, 17, 17, 0.17);
+}
+
+.single-artwork-info span {
+  display: block;
+
+  margin-bottom: 6px;
+
+  font-size: 7px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+
+  opacity: 0.45;
+}
+
+.single-artwork-title h1 {
+  margin: 0 0 5px;
+
+  font-size: clamp(20px, 2.4vw, 34px);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.single-artwork-title a {
+  color: inherit;
+  text-decoration: none;
+
+  font-size: 9px;
+
+  opacity: 0.55;
+}
+
+.single-artwork-description p {
+  max-width: 560px;
+
+  margin: 0;
+
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+
+/* ========================================
+   COLLECTION NAVIGATION
+======================================== */
+
+.single-collection-navigation {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+
+  align-items: center;
+
+  gap: 20px;
+
+  padding: 4px 6vw 10px;
+}
+
+.single-collection-side a {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  color: inherit;
+  text-decoration: none;
+}
+
+.single-collection-next a {
+  justify-content: flex-end;
+}
+
+.single-collection-side div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 2px;
+}
+
+.single-collection-side small {
+  font-size: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+
+  opacity: 0.4;
+}
+
+.single-collection-side strong {
+  font-size: 10px;
+  font-weight: 400;
+}
+
+
+/* CIRCULAR COLLECTION CONTROLS */
+
+.collection-circle {
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  border: 1px solid #111111;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 15px;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.single-collection-side a:hover .collection-circle {
+  background: #111111;
+  color: #f7f6f2;
+}
+
+
+/* ALL COLLECTIONS */
+
+.all-collections-link {
+  color: inherit;
+  text-decoration: none;
+
+  font-size: 7px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+
+  opacity: 0.45;
+}
+
+
+/* ========================================
+   ARTWORK PAGE — COMPACT FOOTER
+======================================== */
+
+body:has(.artwork-page-single) .site-footer {
+  margin-top: 0;
+
+  min-height: 52px;
+
+  padding: 7px 6vw;
+
+  grid-template-columns: 1fr auto;
+
+  gap: 3px 18px;
+}
+
+body:has(.artwork-page-single) .footer-name p:first-child {
+  margin-bottom: 1px;
+
+  font-size: 9px;
+}
+
+body:has(.artwork-page-single) .footer-name p:last-child {
+  font-size: 7px;
+}
+
+body:has(.artwork-page-single) .footer-links {
+  gap: 12px;
+}
+
+body:has(.artwork-page-single) .footer-links a {
+  font-size: 7px;
+}
+
+body:has(.artwork-page-single) .footer-copyright {
+  margin: 0;
+
+  font-size: 6px;
+}
+
+
+/* ========================================
+   SINGLE ARTWORK — MOBILE
+======================================== */
+
+@media (max-width: 650px) {
+
+  /*
+     76px = περίπου mobile header
+     44px = compact footer
+  */
+
+  .artwork-page-single {
+    height: calc(100svh - 76px - 44px);
+  }
+
+
+  /* ARTWORK VIEWER */
+
+  .single-artwork-viewer {
+    padding: 4px 32px 2px;
+  }
+
+  .single-artwork-arrow {
+    width: 28px;
+    height: 36px;
+
+    font-size: 20px;
+  }
+
+  .single-artwork-arrow-left {
+    left: 1px;
+  }
+
+  .single-artwork-arrow-right {
+    right: 1px;
+  }
+
+
+  /* TITLE + DESCRIPTION */
+
+  .single-artwork-info {
+    grid-template-columns: 1fr 1fr;
+
+    gap: 6px;
+
+    padding: 3px 8px 4px;
+  }
+
+  .single-artwork-title,
+  .single-artwork-description {
+    min-height: 64px;
+
+    padding: 6px;
+  }
+
+  .single-artwork-info span {
+    margin-bottom: 3px;
+
+    font-size: 5px;
+  }
+
+  .single-artwork-title h1 {
+    margin-bottom: 3px;
+
+    font-size: 14px;
+  }
+
+  .single-artwork-title a {
+    font-size: 6px;
+  }
+
+  .single-artwork-description p {
+    font-size: 7px;
+    line-height: 1.25;
+  }
+
+
+  /* COLLECTION NAVIGATION */
+
+  .single-collection-navigation {
+    gap: 4px;
+
+    padding: 3px 8px 5px;
+  }
+
+  .single-collection-side a {
+    gap: 4px;
+  }
+
+  .collection-circle {
+    width: 30px;
+    height: 30px;
+
+    font-size: 12px;
+  }
+
+  .single-collection-side small {
+    font-size: 4px;
+  }
+
+  .single-collection-side strong {
+    font-size: 7px;
+  }
+
+  .all-collections-link {
+    font-size: 5px;
+  }
+
+
+  /* COMPACT FOOTER */
+
+  body:has(.artwork-page-single) .site-footer {
+    min-height: 44px;
+
+    padding: 5px 8px;
+
+    gap: 2px 10px;
+  }
+
+  body:has(.artwork-page-single) .footer-name p:first-child {
+    font-size: 7px;
+  }
+
+  body:has(.artwork-page-single) .footer-name p:last-child {
+    font-size: 5px;
+  }
+
+  body:has(.artwork-page-single) .footer-links {
+    gap: 8px;
+  }
+
+  body:has(.artwork-page-single) .footer-links a {
+    font-size: 5px;
+  }
+
+  body:has(.artwork-page-single) .footer-copyright {
+    font-size: 4px;
+  }
 }
