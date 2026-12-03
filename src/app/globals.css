@@ -161,122 +161,13 @@ a {
 
 
 /* ========================================
-   HOME HERO CAROUSEL
+   HOME FEATURED ARTWORK
 ======================================== */
 
-.hero-carousel {
-  width: min(700px, 100%);
-  justify-self: end;
-}
-
-.hero-carousel-stage {
-  position: relative;
-  width: 100%;
-  height: min(72vh, 760px);
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hero-carousel-artwork {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.hero-carousel-artwork img {
-  object-fit: contain;
-}
-
-.hero-carousel-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 5;
-
-  width: 40px;
-  height: 40px;
-
-  border: 0;
-  background: transparent;
-  color: #111111;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  font: inherit;
-  font-size: 20px;
-
-  cursor: pointer;
-
-  opacity: 0.18;
-
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
-}
-.hero-carousel-arrow-left {
-  left: 12px;
-}
-.hero-carousel-stage:hover .hero-carousel-arrow {
-  opacity: 0.7;
-}
-
-.hero-carousel-arrow-right {
-  right: 12px;
-}
-
-
-
-.hero-carousel-arrow-left:hover {
-  transform: translate(-4px, -50%);
-}
-
-.hero-carousel-arrow-right:hover {
-  transform: translate(4px, -50%);
-}
-
-.hero-carousel-info {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-
-  gap: 30px;
-  margin-top: 12px;
-}
-
-.hero-carousel-info > div {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.hero-carousel-title {
-  color: inherit;
-  text-decoration: none;
-  font-size: 12px;
-}
-
-.hero-carousel-collection {
-  color: inherit;
-  text-decoration: none;
-  font-size: 10px;
-  opacity: 0.6;
-}
-
-.hero-carousel-title:hover,
-.hero-carousel-collection:hover {
-  opacity: 0.55;
-}
-
-.hero-carousel-counter {
-  font-size: 10px;
-  opacity: 0.55;
-}
-
+.hero-feature { margin: 0; width: min(700px, 100%); justify-self: end; }
+.hero-feature-artwork { display: block; position: relative; height: min(72vh, 760px); }
+.hero-feature-artwork img { object-fit: contain; }
+.hero-feature-caption { margin-top: 12px; font-size: 0.8rem; }
 
 /* ========================================
    SELECTED COLLECTIONS
@@ -497,37 +388,7 @@ a {
   }
 
 
-.hero-carousel {
-  width: 100%;
-}
-
-.hero-carousel-stage {
-  height: 54vh;
-  min-height: 380px;
-}
-
-.hero-carousel-arrow {
-  width: 36px;
-  height: 36px;
-  font-size: 14px;
-}
-
-.hero-carousel-arrow-left {
-  left: 6px;
-}
-
-.hero-carousel-arrow-right {
-  right: 6px;
-}
-
-.hero-carousel-title {
-  font-size: 11px;
-}
-
-.hero-carousel-collection,
-.hero-carousel-counter {
-  font-size: 9px;
-}
+  .hero-feature-artwork { height: min(60vh, 440px); min-height: 230px; }
   /* ABOUT */
 
   .home-about {
@@ -1748,14 +1609,6 @@ body:has(.artwork-page-single) .footer-copyright {
 :where(a, button):focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
-}
-.carousel-play {
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  font: inherit;
-  font-size: 0.75rem;
-  padding: 8px;
 }
 .about-nav { flex-wrap: wrap; }
 .about-entry h4 { margin: 0 0 8px; font-size: 18px; font-weight: 400; }

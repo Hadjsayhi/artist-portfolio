@@ -29,7 +29,7 @@ export async function collectionMetadata({ params }: CollectionPageProps, locale
   return {
     title: collection.title,
     description:
-      (locale === "en" && collection.description) ||
+      (locale === "el" ? collection.descriptionEl : collection.description) ||
       (locale === "el" ? `Η συλλογή ${collection.title} της Ζαχαρούλας Καρακωνσταντή.` : `Explore the ${collection.title} collection by Zacharo Karakonstanti.`),
   };
 }
@@ -46,6 +46,8 @@ export default async function Collection({ params, locale }: CollectionPageProps
   if (!collection) {
     notFound();
   }
+
+  const description = locale === "el" ? collection.descriptionEl : collection.description;
 
   // Βρίσκουμε όλα τα έργα της συλλογής
   const collectionWorks = artworks.filter(
@@ -91,9 +93,9 @@ export default async function Collection({ params, locale }: CollectionPageProps
           {workCount(locale, collectionWorks.length)}
         </p>
 
-        {locale === "en" && collection.description && (
+        {description && (
           <p className="collection-description">
-            {collection.description}
+            {description}
           </p>
         )}
       </header>

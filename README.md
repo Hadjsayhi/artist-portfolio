@@ -32,4 +32,4 @@ Review the gallery, an artwork and About/Contact in both languages on mobile and
 
 Artwork and collection titles retain their supplied spelling. The website links to external shops; it does not accept payments.
 
-Before public launch, confirm the artist's preferred Greek and Latin display names, final bio and launch collection selection. This branch uses the data shipped with GitHub `main`; it does not configure or migrate Sanity. Review newer local CMS work before merging.
+Before public launch, confirm the artist's preferred Greek and Latin display names, final bio, featured artwork (currently Hold Me Tight for review), and launch collection selection. This branch uses the data shipped with GitHub `main`; it does not configure or migrate Sanity. Review newer local CMS work before merging.

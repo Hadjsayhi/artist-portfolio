@@ -11,7 +11,7 @@ const education: Entry = {
   ],
 };
 const solo: Entry[] = [
-  { year: "2024", title: "Sweet Home", details: [["Ion Gallery · Giannitsa, Greece", "Ion Gallery · Γιαννιτσά, Ελλάδα"]] },
+  { year: "2024", title: "Sweet Home", details: [["Olon Gallery · Giannitsa, Greece", "Olon Gallery · Γιαννιτσά, Ελλάδα"]] },
   { year: "2023", title: "Light As...", details: [["Cultural Building of S. Olga · Florina, Greece", "Πολιτιστικό κτίριο S. Olga · Φλώρινα, Ελλάδα"], ["Multimedia Installation", "Εγκατάσταση πολυμέσων"]] },
   { year: "2018", title: "Shapes", details: [["Municipality Hall of Giannitsa, Greece", "Δημαρχείο Γιαννιτσών, Ελλάδα"], ["Painting Installation", "Ζωγραφική εγκατάσταση"]] },
 ];
