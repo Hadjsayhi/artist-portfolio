@@ -1,5 +1,6 @@
+import { labels, pageHref, type Locale } from "@/data/locale";
 import type { Metadata } from "next";
-import Image from "next/image";
+import ArtworkViewer from "@/components/ArtworkViewer";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -13,9 +14,7 @@ type ArtworkPageProps = {
   }>;
 };
 
-export async function generateMetadata({
-  params,
-}: ArtworkPageProps): Promise<Metadata> {
+export async function artworkMetadata({ params }: ArtworkPageProps, locale: Locale): Promise<Metadata> {
   const { slug, artworkSlug } = await params;
 
   const collection = collections.find(
@@ -30,19 +29,20 @@ export async function generateMetadata({
 
   if (!collection || !artwork) {
     return {
-      title: "Artwork Not Found",
+      title: labels[locale].notFound,
     };
   }
 
   return {
     title: artwork.title,
-    description: `${artwork.title}, from the ${collection.title} collection by Zacharo Karakonstanti.`,
+    description: locale === "el"
+      ? `${artwork.title}, από τη συλλογή ${collection.title} της Ζαχαρούλας Καρακωνσταντή.`
+      : `${artwork.title}, from the ${collection.title} collection by Zacharo Karakonstanti.`,
   };
 }
 
-export default async function ArtworkPage({
-  params,
-}: ArtworkPageProps) {
+export default async function Artwork({ params, locale }: ArtworkPageProps & { locale: Locale }) {
+  const t = labels[locale];
   const { slug, artworkSlug } = await params;
 
   const collection = collections.find(
@@ -97,29 +97,25 @@ export default async function ArtworkPage({
 
         {previousArtwork && (
           <Link
-            href={`/gallery/${collection.slug}/${previousArtwork.slug}`}
+            href={pageHref(locale, `/gallery/${collection.slug}/${previousArtwork.slug}`)}
             className="single-artwork-arrow single-artwork-arrow-left"
-            aria-label={`Previous artwork: ${previousArtwork.title}`}
+            aria-label={`${t.previousArtwork}: ${previousArtwork.title}`}
           >
             ←
           </Link>
         )}
 
-        <div className="single-artwork-image">
-          <Image
-            src={artwork.image}
-            alt={`${artwork.title} by Zacharo Karakonstanti`}
-            fill
-            priority
-            sizes="100vw"
-          />
-        </div>
+        <ArtworkViewer
+          slides={collectionWorks.map(({ title, image }) => ({ title, image }))}
+          initialIndex={currentArtworkIndex}
+          locale={locale}
+        />
 
         {nextArtwork && (
           <Link
-            href={`/gallery/${collection.slug}/${nextArtwork.slug}`}
+            href={pageHref(locale, `/gallery/${collection.slug}/${nextArtwork.slug}`)}
             className="single-artwork-arrow single-artwork-arrow-right"
-            aria-label={`Next artwork: ${nextArtwork.title}`}
+            aria-label={`${t.nextArtwork}: ${nextArtwork.title}`}
           >
             →
           </Link>
@@ -132,21 +128,17 @@ export default async function ArtworkPage({
       <section className="single-artwork-info">
 
         <div className="single-artwork-title">
-          <span>Artwork</span>
+          <span>{t.artwork}</span>
 
           <h1>{artwork.title}</h1>
 
-          <Link href={`/gallery/${collection.slug}`}>
+          <Link href={pageHref(locale, `/gallery/${collection.slug}`)}>
             {collection.title} →
           </Link>
         </div>
 
         <div className="single-artwork-description">
-          <span>About the work</span>
-
-          <p>
-            Artwork description will be added here.
-          </p>
+          <Link href={pageHref(locale, "/contact")}>{t.askArtwork} →</Link>
         </div>
 
       </section>
@@ -157,11 +149,11 @@ export default async function ArtworkPage({
 
         <div className="single-collection-side">
           {previousCollection && (
-            <Link href={`/gallery/${previousCollection.slug}`}>
+            <Link href={pageHref(locale, `/gallery/${previousCollection.slug}`)}>
               <span className="collection-circle">←</span>
 
               <div>
-                <small>Previous collection</small>
+                <small>{t.previousCollection}</small>
                 <strong>{previousCollection.title}</strong>
               </div>
             </Link>
@@ -170,18 +162,18 @@ export default async function ArtworkPage({
 
 
         <Link
-          href="/gallery"
+          href={pageHref(locale, "/gallery")}
           className="all-collections-link"
         >
-          All Collections
+          {t.allCollections}
         </Link>
 
 
         <div className="single-collection-side single-collection-next">
           {nextCollection && (
-            <Link href={`/gallery/${nextCollection.slug}`}>
+            <Link href={pageHref(locale, `/gallery/${nextCollection.slug}`)}>
               <div>
-                <small>Next collection</small>
+                <small>{t.nextCollection}</small>
                 <strong>{nextCollection.title}</strong>
               </div>
 

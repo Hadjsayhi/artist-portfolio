@@ -1,9 +1,12 @@
-export default function Footer() {
+import { labels, type Locale } from "@/data/locale";
+
+export default function Footer({ locale }: { locale: Locale }) {
+  const t = labels[locale];
   return (
     <footer className="site-footer">
       <div className="footer-name">
-        <p>Zacharo Karakonstanti</p>
-        <p>Painter & Visual Artist</p>
+        <p>{t.name}</p>
+        <p>{t.role}</p>
       </div>
 
       <div className="footer-links">
@@ -33,7 +36,7 @@ export default function Footer() {
       </div>
 
       <p className="footer-copyright">
-        © 2026 Zacharo Karakonstanti
+        © 2026 {t.name}
       </p>
     </footer>
   );

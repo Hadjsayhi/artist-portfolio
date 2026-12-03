@@ -1,3 +1,4 @@
+import { labels, pageHref, workCount, type Locale } from "@/data/locale";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -12,9 +13,7 @@ type CollectionPageProps = {
   }>;
 };
 
-export async function generateMetadata({
-  params,
-}: CollectionPageProps): Promise<Metadata> {
+export async function collectionMetadata({ params }: CollectionPageProps, locale: Locale): Promise<Metadata> {
   const { slug } = await params;
 
   const collection = collections.find(
@@ -23,21 +22,20 @@ export async function generateMetadata({
 
   if (!collection) {
     return {
-      title: "Collection Not Found",
+      title: labels[locale].notFound,
     };
   }
 
   return {
     title: collection.title,
     description:
-      collection.description ||
-      `Explore the ${collection.title} collection by Zacharo Karakonstanti.`,
+      (locale === "en" && collection.description) ||
+      (locale === "el" ? `Η συλλογή ${collection.title} της Ζαχαρούλας Καρακωνσταντή.` : `Explore the ${collection.title} collection by Zacharo Karakonstanti.`),
   };
 }
 
-export default async function CollectionPage({
-  params,
-}: CollectionPageProps) {
+export default async function Collection({ params, locale }: CollectionPageProps & { locale: Locale }) {
+  const t = labels[locale];
   const { slug } = await params;
 
   // Βρίσκουμε τη συγκεκριμένη συλλογή
@@ -79,22 +77,21 @@ export default async function CollectionPage({
       ========================= */}
 
       <header className="collection-header">
-        <Link href="/gallery" className="back-to-gallery">
-          ← All collections
+        <Link href={pageHref(locale, "/gallery")} className="back-to-gallery">
+          ← {t.allCollections}
         </Link>
 
         <p className="collection-label">
-          Collection
+          {t.collection}
         </p>
 
         <h1>{collection.title}</h1>
 
         <p className="collection-count">
-          {collectionWorks.length}{" "}
-          {collectionWorks.length === 1 ? "work" : "works"}
+          {workCount(locale, collectionWorks.length)}
         </p>
 
-        {collection.description && (
+        {locale === "en" && collection.description && (
           <p className="collection-description">
             {collection.description}
           </p>
@@ -113,14 +110,15 @@ export default async function CollectionPage({
             key={artwork.id}
           >
             <Link
-              href={`/gallery/${collection.slug}/${artwork.slug}`}
+              href={pageHref(locale, `/gallery/${collection.slug}/${artwork.slug}`)}
               className="collection-artwork-link"
             >
               <Image
                 src={artwork.image}
-                alt={`${artwork.title} by Zacharo Karakonstanti`}
+                alt=""
                 width={1000}
                 height={1200}
+                sizes="(max-width: 650px) 50vw, 25vw"
                 priority={index === 0}
               />
 
@@ -141,13 +139,13 @@ export default async function CollectionPage({
 
         <div className="collection-switcher-side">
           {previousCollection && (
-            <Link href={`/gallery/${previousCollection.slug}`}>
+            <Link href={pageHref(locale, `/gallery/${previousCollection.slug}`)}>
               <span className="collection-switcher-arrow">
                 ←
               </span>
 
               <div>
-                <small>Previous collection</small>
+                <small>{t.previousCollection}</small>
                 <strong>
                   {previousCollection.title}
                 </strong>
@@ -160,8 +158,8 @@ export default async function CollectionPage({
         {/* ALL COLLECTIONS */}
 
         <div className="collection-switcher-center">
-          <Link href="/gallery">
-            All Collections
+          <Link href={pageHref(locale, "/gallery")}>
+            {t.allCollections}
           </Link>
         </div>
 
@@ -170,9 +168,9 @@ export default async function CollectionPage({
 
         <div className="collection-switcher-side collection-switcher-next">
           {nextCollection && (
-            <Link href={`/gallery/${nextCollection.slug}`}>
+            <Link href={pageHref(locale, `/gallery/${nextCollection.slug}`)}>
               <div>
-                <small>Next collection</small>
+                <small>{t.nextCollection}</small>
                 <strong>
                   {nextCollection.title}
                 </strong>

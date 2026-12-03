@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Zacharo Karakonstanti · Artist Portfolio
 
-## Getting Started
+A Next.js and TypeScript portfolio with shared views for English and Greek.
 
-First, run the development server:
+## Run locally
 
-```bash
+Use Node.js 22 or newer.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [the English homepage](http://localhost:3000/) or [the Greek homepage](http://localhost:3000/el). The page header switches to the equivalent route.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```sh
+npm run lint
+npm run build
+npm run start
+```
 
-## Learn More
+Review the gallery, an artwork and About/Contact in both languages on mobile and desktop. On an artwork page, open the full-screen viewer, navigate with the arrow keys and press Escape to close.
 
-To learn more about Next.js, take a look at the following resources:
+## Content
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `src/data/artworks.ts` and `src/data/collections.ts`: the existing collections and artwork records.
+- `public/artworks/`: images already in the portfolio.
+- `src/data/locale.ts`: interface labels and language-aware links.
+- `src/views/About.tsx` and `src/views/Contact.tsx`: biography and contact information.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Artwork and collection titles retain their supplied spelling. The website links to external shops; it does not accept payments.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Before public launch, confirm the artist's preferred Greek and Latin display names, final bio and launch collection selection. This branch uses the data shipped with GitHub `main`; it does not configure or migrate Sanity. Review newer local CMS work before merging.

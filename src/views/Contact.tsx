@@ -1,28 +1,16 @@
-import type { Metadata } from "next";
+import { labels, type Locale } from "@/data/locale";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Contact Zacharo Karakonstanti for enquiries about artworks, exhibitions, collaborations and commissions.",
-};
-
-export default function ContactPage() {
+export default function Contact({ locale }: { locale: Locale }) {
+  const t = labels[locale];
   return (
     <main className="contact-page">
 
-      <section className="contact-intro">
-        <p className="contact-label">Contact</p>
+      <section className={locale === "el" ? "contact-intro contact-intro-el" : "contact-intro"}>
+        <p className="contact-label">{t.contact}</p>
 
-        <h1>
-          Get in
-          <br />
-          touch.
-        </h1>
+        <h1>{locale === "el" ? t.contactHeading : <>Get in<br />touch.</>}</h1>
 
-        <p className="contact-text">
-          For enquiries about available works, exhibitions,
-          collaborations or commissions, please get in touch.
-        </p>
+        <p className="contact-text">{t.contactIntro}</p>
       </section>
 
       <section className="contact-links">
@@ -33,7 +21,7 @@ export default function ContactPage() {
         >
           <span>Email</span>
           <strong>zacharokarakonstanti@gmail.com</strong>
-          <span className="contact-arrow">↗</span>
+          <span className="contact-arrow" aria-hidden="true">↗</span>
         </a>
 
         <a
@@ -44,7 +32,7 @@ export default function ContactPage() {
         >
           <span>Instagram</span>
           <strong>@za_cha_ro</strong>
-          <span className="contact-arrow">↗</span>
+          <span className="contact-arrow" aria-hidden="true">↗</span>
         </a>
 
         <a
@@ -55,7 +43,7 @@ export default function ContactPage() {
         >
           <span>Etsy</span>
           <strong>ZacharoKarakonstanti</strong>
-          <span className="contact-arrow">↗</span>
+          <span className="contact-arrow" aria-hidden="true">↗</span>
         </a>
 
         <a
@@ -66,7 +54,7 @@ export default function ContactPage() {
         >
           <span>Saatchi Art</span>
           <strong>Zaharo Art Studio</strong>
-          <span className="contact-arrow">↗</span>
+          <span className="contact-arrow" aria-hidden="true">↗</span>
         </a>
 
       </section>

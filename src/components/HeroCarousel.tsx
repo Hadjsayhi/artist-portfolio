@@ -6,10 +6,12 @@ import { useEffect, useState } from "react";
 
 import { artworks } from "@/data/artworks";
 import { collections } from "@/data/collections";
+import { labels, pageHref, type Locale } from "@/data/locale";
 
-export default function HeroCarousel() {
+export default function HeroCarousel({ locale }: { locale: Locale }) {
+  const t = labels[locale];
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   const currentArtwork = artworks[currentIndex];
 
@@ -31,7 +33,7 @@ export default function HeroCarousel() {
   }
 
   useEffect(() => {
-    if (isPaused) {
+    if (!isPlaying) {
       return;
     }
 
@@ -44,33 +46,33 @@ export default function HeroCarousel() {
     return () => {
       clearInterval(timer);
     };
-  }, [currentIndex, isPaused]);
+  }, [isPlaying]);
 
   return (
-    <section className="hero-carousel">
+    <section className="hero-carousel" onBlur={(event) => {
+      if (!event.currentTarget.contains(event.relatedTarget)) setIsPlaying(false);
+    }}>
 
       <div
         className="hero-carousel-stage"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
       >
 
         <button
           type="button"
           className="hero-carousel-arrow hero-carousel-arrow-left"
           onClick={previousArtwork}
-          aria-label="Previous artwork"
+          aria-label={t.previousArtwork}
         >
           ←
         </button>
 
         <Link
-          href={`/gallery/${currentArtwork.collectionSlug}/${currentArtwork.slug}`}
+          href={pageHref(locale, `/gallery/${currentArtwork.collectionSlug}/${currentArtwork.slug}`)}
           className="hero-carousel-artwork"
         >
           <Image
             src={currentArtwork.image}
-            alt={`${currentArtwork.title} by Zacharo Karakonstanti`}
+            alt={currentArtwork.title}
             fill
             priority={currentIndex === 0}
             sizes="(max-width: 650px) 100vw, 50vw"
@@ -81,7 +83,7 @@ export default function HeroCarousel() {
           type="button"
           className="hero-carousel-arrow hero-carousel-arrow-right"
           onClick={nextArtwork}
-          aria-label="Next artwork"
+          aria-label={t.nextArtwork}
         >
           →
         </button>
@@ -92,7 +94,7 @@ export default function HeroCarousel() {
 
         <div>
           <Link
-            href={`/gallery/${currentArtwork.collectionSlug}/${currentArtwork.slug}`}
+            href={pageHref(locale, `/gallery/${currentArtwork.collectionSlug}/${currentArtwork.slug}`)}
             className="hero-carousel-title"
           >
             {currentArtwork.title}
@@ -100,13 +102,17 @@ export default function HeroCarousel() {
 
           {currentCollection && (
             <Link
-              href={`/gallery/${currentCollection.slug}`}
+              href={pageHref(locale, `/gallery/${currentCollection.slug}`)}
               className="hero-carousel-collection"
             >
               {currentCollection.title}
             </Link>
           )}
         </div>
+
+        <button type="button" className="carousel-play" onClick={() => setIsPlaying((playing) => !playing)}>
+          {isPlaying ? t.pause : t.play}
+        </button>
 
         <span className="hero-carousel-counter">
           {String(currentIndex + 1).padStart(2, "0")}
