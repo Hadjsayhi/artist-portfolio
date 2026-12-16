@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { portfolioImage } from "@/components/portfolio-image";
 import { useId, useRef, useState } from "react";
 import { labels, type Locale } from "@/data/locale";
 
@@ -23,8 +24,8 @@ export default function ArtworkViewer({
     <>
       <button ref={trigger} className="single-artwork-image viewer-trigger" type="button" aria-label={t.expandArtwork}
         onClick={() => { setIndex(initialIndex); setOpen(true); dialog.current?.showModal(); }}>
-        <Image src={original.image} alt={original.title} fill priority sizes="100vw" />
-        <span className="viewer-expand" aria-hidden="true">⤢</span>
+        <Image src={portfolioImage(original.image)} alt={original.title} fill priority sizes="100vw" />
+        <span className="viewer-expand" aria-hidden="true">{t.expandArtwork}</span>
       </button>
       <dialog ref={dialog} className="viewer-dialog" aria-labelledby={titleId}
         onClose={() => { setOpen(false); trigger.current?.focus(); }}
@@ -40,7 +41,7 @@ export default function ArtworkViewer({
             <button type="button" onClick={() => dialog.current?.close()}>{t.close}</button>
           </div>
           <div className="viewer-picture">
-            {open && <Image src={slide.image} alt={slide.title} fill sizes="100vw" />}
+            {open && <Image src={portfolioImage(slide.image)} alt={slide.title} fill sizes="100vw" />}
           </div>
           <div className="viewer-controls">
             <button type="button" aria-label={t.previousArtwork} disabled={index === 0} onClick={() => move(-1)}>←</button>

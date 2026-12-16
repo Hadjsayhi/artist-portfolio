@@ -1,4 +1,22 @@
-export const artworks = [
+type Localized = { en: string; el: string };
+
+type Artwork = {
+  id: number;
+  slug: string;
+  title: string;
+  image: string;
+  collectionSlug: string;
+  year?: string;
+  dimensions?: string;
+  materials?: Localized;
+  technique?: Localized;
+  description?: Localized;
+  availability?: "available" | "sold" | "private";
+  etsy?: string;
+  saatchi?: string;
+};
+
+export const artworks: Artwork[] = [
   {
     id: 1,
     slug: "black-socks",

@@ -67,7 +67,7 @@ export default function About({ locale }: { locale: Locale }) {
     { label: ["Group Exhibitions", "Ομαδικές εκθέσεις"], entries: group },
   ];
   return (
-    <main className="about-page">
+    <main id="content" className="about-page">
       <header className="about-header">
         <p className="about-label">{t.aboutArtist}</p>
         <h1>{t.name}</h1>

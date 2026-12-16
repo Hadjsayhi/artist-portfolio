@@ -10,6 +10,7 @@ export function siteMetadata(locale: Locale): Metadata {
   return {
     title: { default: title, template: `%s · ${t.name}` },
     description: t.siteDescription,
+    robots: process.env.NEXT_PUBLIC_LAUNCH_READY === "true" ? undefined : { index: false, follow: false },
     authors: [{ name: t.name }],
     openGraph: { title, description: t.siteDescription, type: "website", locale: locale === "el" ? "el_GR" : "en" },
   };
@@ -17,8 +18,9 @@ export function siteMetadata(locale: Locale): Metadata {
 
 export default function SiteLayout({ children, locale }: { children: ReactNode; locale: Locale }) {
   return (
-    <html lang={locale} data-scroll-behavior="smooth" className="h-full antialiased">
-      <body className="min-h-full flex flex-col">
+    <html lang={locale}>
+      <body>
+        <a className="skip" href="#content">{locale === "el" ? "Μετάβαση στο περιεχόμενο" : "Skip to content"}</a>
         <Navbar locale={locale} />
         {children}
         <Footer locale={locale} />

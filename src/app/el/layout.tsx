@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import SiteLayout, { siteMetadata } from "@/components/SiteLayout";
-import "../globals.css";
+import "../globals.scss";
 
 export const metadata = siteMetadata("el");
 

@@ -16,7 +16,7 @@ export default function LanguageSwitch({ locale }: { locale: Locale }) {
       aria-label={other === "el" ? "Ελληνικά" : "English"}
       className="language-switch"
     >
-      {other.toUpperCase()}
+      {other === "el" ? "Ελληνικά" : "English"}
     </Link>
   );
 }

@@ -1,35 +1,42 @@
 # Zacharo Karakonstanti · Artist Portfolio
 
-A Next.js and TypeScript portfolio with shared views for English and Greek.
+Δίγλωσσο portfolio ζωγραφικής σε Next.js App Router, TypeScript και SCSS. Η νέα έκδοση
+χρησιμοποιεί τις εικόνες, τις συλλογές, το βιογραφικό και τα στοιχεία επικοινωνίας
+του υπάρχοντος portfolio.
 
-## Run locally
+## Προεπισκόπηση σε VS Code
 
-Use Node.js 22 or newer.
+Με Node.js 22 ή νεότερο:
 
-```sh
+```powershell
 npm ci
 npm run dev
 ```
 
-Open [the English homepage](http://localhost:3000/) or [the Greek homepage](http://localhost:3000/el). The page header switches to the equivalent route.
+Άνοιξε `http://localhost:3000/el/` για ελληνικά ή `http://localhost:3000/` για αγγλικά.
+Από κινητό στο ίδιο δίκτυο, τρέξε `npm run dev -- --hostname 0.0.0.0`
+και άνοιξε τη διεύθυνση IP του υπολογιστή στη θύρα 3000.
 
-## Checks
+## Περιεχόμενο
 
-```sh
+- `src/data/artworks.ts` και `src/data/collections.ts` — έργα και συλλογές.
+- `public/artworks/` — οι εικόνες των έργων.
+- `src/views/About.tsx` — δίγλωσσο βιογραφικό και εκθέσεις.
+- `src/data/contact.ts` — email, Instagram, Etsy και Saatchi Art.
+- `src/app/globals.scss` — εμφάνιση σε desktop, tablet και κινητό.
+
+Το «Hold Me Tight» χρησιμοποιείται στην αρχική ως προσωρινή επιλογή από την υπάρχουσα
+έκδοση. Διαστάσεις, τεχνική, χρονολογία και διαθεσιμότητα εμφανίζονται όταν προστεθούν
+στα στοιχεία ενός έργου. Ελέγξτε το τελικό περιεχόμενο πριν την επίσημη δημοσίευση.
+
+## Έλεγχοι και στατικό hosting
+
+```powershell
 npm run lint
 npm run build
-npm run start
 ```
 
-Review the gallery, an artwork and About/Contact in both languages on mobile and desktop. On an artwork page, open the full-screen viewer, navigate with the arrow keys and press Escape to close.
-
-## Content
-
-- `src/data/artworks.ts` and `src/data/collections.ts`: the existing collections and artwork records.
-- `public/artworks/`: images already in the portfolio.
-- `src/data/locale.ts`: interface labels and language-aware links.
-- `src/views/About.tsx` and `src/views/Contact.tsx`: biography and contact information.
-
-Artwork and collection titles retain their supplied spelling. The website links to external shops; it does not accept payments.
-
-Before public launch, confirm the artist's preferred Greek and Latin display names, final bio, featured artwork (currently Hold Me Tight for review), and launch collection selection. This branch uses the data shipped with GitHub `main`; it does not configure or migrate Sanity. Review newer local CMS work before merging.
+Το `out/` περιέχει τις στατικές σελίδες. Για hosting σε υποφάκελο, όρισε
+`NEXT_PUBLIC_BASE_PATH` (π.χ. `/artist-portfolio`) κατά το build. Το `.nojekyll`
+περιλαμβάνεται στο export για GitHub Pages. Όρισε `NEXT_PUBLIC_LAUNCH_READY=true`
+στο τελικό build για να επιτρέψεις ευρετηρίαση. Η προεπιλογή είναι προεπισκόπηση.

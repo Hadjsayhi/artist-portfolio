@@ -11,8 +11,8 @@ export default function Navbar({ locale }: { locale: Locale }) {
         <Link href={pageHref(locale, "/gallery")}>{t.works}</Link>
         <Link href={pageHref(locale, "/about")}>{t.about}</Link>
         <Link href={pageHref(locale, "/contact")}>{t.contact}</Link>
-        <LanguageSwitch locale={locale} />
       </nav>
+      <LanguageSwitch locale={locale} />
     </header>
   );
 }

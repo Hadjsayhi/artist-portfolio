@@ -1,6 +1,7 @@
 import { labels, pageHref, workCount, type Locale } from "@/data/locale";
 import type { Metadata } from "next";
 import Image from "next/image";
+import { portfolioImage } from "@/components/portfolio-image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -72,7 +73,7 @@ export default async function Collection({ params, locale }: CollectionPageProps
       : null;
 
   return (
-    <main className="collection-page">
+    <main id="content" className="collection-page">
 
       {/* =========================
           COLLECTION HEADER
@@ -115,14 +116,13 @@ export default async function Collection({ params, locale }: CollectionPageProps
               href={pageHref(locale, `/gallery/${collection.slug}/${artwork.slug}`)}
               className="collection-artwork-link"
             >
-              <Image
-                src={artwork.image}
+              <span className="collection-cover"><Image
+                src={portfolioImage(artwork.image)}
                 alt=""
-                width={1000}
-                height={1200}
+                fill
                 sizes="(max-width: 650px) 50vw, 25vw"
                 priority={index === 0}
-              />
+              /></span>
 
               <p>{artwork.title}</p>
             </Link>

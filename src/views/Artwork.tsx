@@ -1,3 +1,4 @@
+import { contactEmail } from "@/data/contact";
 import { labels, pageHref, type Locale } from "@/data/locale";
 import type { Metadata } from "next";
 import ArtworkViewer from "@/components/ArtworkViewer";
@@ -63,6 +64,21 @@ export default async function Artwork({ params, locale }: ArtworkPageProps & { l
     notFound();
   }
 
+  const detailsLabels = locale === "el" ? {
+    year: "Χρονολογία", dimensions: "Διαστάσεις", materials: "Υλικά", technique: "Τεχνική",
+    availability: "Διαθεσιμότητα", available: "Διαθέσιμο", sold: "Πωλημένο", private: "Ιδιωτική συλλογή",
+  } : {
+    year: "Year", dimensions: "Dimensions", materials: "Materials", technique: "Technique",
+    availability: "Availability", available: "Available", sold: "Sold", private: "Private collection",
+  };
+  const details = [
+    [detailsLabels.year, artwork.year],
+    [detailsLabels.dimensions, artwork.dimensions],
+    [detailsLabels.materials, artwork.materials?.[locale]],
+    [detailsLabels.technique, artwork.technique?.[locale]],
+    [detailsLabels.availability, artwork.availability && detailsLabels[artwork.availability]],
+  ].filter((entry): entry is [string, string] => !!entry[1]);
+
   // Previous / Next artwork
   const previousArtwork =
     currentArtworkIndex > 0
@@ -90,7 +106,7 @@ export default async function Artwork({ params, locale }: ArtworkPageProps & { l
       : null;
 
   return (
-    <main className="artwork-page-single">
+    <main id="content" className="artwork-page-single">
 
       {/* ARTWORK VIEWER */}
       <section className="single-artwork-viewer">
@@ -138,7 +154,13 @@ export default async function Artwork({ params, locale }: ArtworkPageProps & { l
         </div>
 
         <div className="single-artwork-description">
-          <Link href={pageHref(locale, "/contact")}>{t.askArtwork} →</Link>
+          {!!details.length && <dl className="artwork-facts">
+            {details.map(([label, fact]) => <div key={label}><dt>{label}</dt><dd>{fact}</dd></div>)}
+          </dl>}
+          {artwork.description?.[locale] && <p>{artwork.description[locale]}</p>}
+          {artwork.availability === "available" && artwork.etsy && <a href={artwork.etsy}>Etsy</a>}
+          {artwork.availability === "available" && artwork.saatchi && <a href={artwork.saatchi}>Saatchi Art</a>}
+          <a href={`mailto:${contactEmail}?subject=${encodeURIComponent(artwork.title)}`}>{t.askArtwork}</a>
         </div>
 
       </section>
