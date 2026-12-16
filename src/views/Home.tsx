@@ -19,7 +19,7 @@ export default function Home({ locale }: { locale: Locale }) {
         <div className="home-hero-text">
           <p className="artist-type">{t.role}</p>
           <h1>{t.firstName}<br />{t.lastName}</h1>
-          <Link href={pageHref(locale, "/gallery")} className="works-link">{t.exploreWorks}</Link>
+          <Link href={pageHref(locale, "/gallery")} className="works-link">{t.exploreWorks}<span className="link-arrow" aria-hidden="true" /></Link>
         </div>
         <figure className="hero-feature">
           <Link
@@ -27,7 +27,7 @@ export default function Home({ locale }: { locale: Locale }) {
             href={pageHref(locale, `/gallery/${featured.collectionSlug}/${featured.slug}`)}
             aria-labelledby="featured-artwork-title"
           >
-            <Image src={portfolioImage(featured.image)} alt={featured.title} fill preload sizes="(max-width: 650px) 100vw, 50vw" />
+            <Image src={portfolioImage(featured.image)} alt={featured.title} fill preload sizes="(max-width: 780px) 100vw, 59vw" />
           </Link>
           <figcaption className="hero-feature-caption" id="featured-artwork-title">{featured.title}<span>{collections.find(({ slug }) => slug === featured.collectionSlug)?.title}</span></figcaption>
         </figure>

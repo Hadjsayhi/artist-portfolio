@@ -1,3 +1,5 @@
+@use "modern" as variant;
+
 :root {
   color-scheme: light;
   --paper: #f7f5ef;
@@ -151,3 +153,5 @@ body:has(.viewer-dialog[open]) { overflow: hidden; }
 .artwork-facts dt { color: var(--muted); }
 .artwork-facts dd { margin: 0; text-align: end; }
 .single-artwork-description a { margin-inline-end: .9rem; }
+
+@include variant.styles;
