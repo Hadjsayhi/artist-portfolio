@@ -1,4 +1,8 @@
-import { labels, type Locale } from "@/data/locale";
+import Image from "next/image";
+import Link from "next/link";
+import { artworks } from "@/data/artworks";
+import { portfolioImage } from "@/components/portfolio-image";
+import { labels, pageHref, type Locale } from "@/data/locale";
 
 type Pair = readonly [en: string, el: string];
 type Entry = { year: string; title: string | Pair; details: Pair[] };
@@ -38,10 +42,7 @@ const biography: Pair[] = [
   ["Her work explores forms, shapes and figures. At times she focuses on the human figure, while in other works she turns toward nature: green landscapes, the sea, flowers and color.", "Η δουλειά της εξερευνά μορφές, σχήματα και φιγούρες. Άλλοτε εστιάζει στην ανθρώπινη μορφή κι άλλοτε στρέφεται στη φύση: στα πράσινα τοπία, τη θάλασσα, τα λουλούδια και το χρώμα."],
   ["She has participated in exhibitions in Europe since 2017, and her works belong to public and private collections in Greece and abroad.", "Από το 2017 συμμετέχει σε εκθέσεις στην Ευρώπη. Έργα της βρίσκονται σε δημόσιες και ιδιωτικές συλλογές στην Ελλάδα και στο εξωτερικό."],
 ];
-const sectionLabels = {
-  about: ["About", "Βιογραφικό"], education: ["Education", "Σπουδές"],
-  exhibitions: ["Exhibitions", "Εκθέσεις"], recognition: ["Recognition", "Διακρίσεις"],
-} satisfies Record<string, Pair>;
+const aboutArtwork = artworks.find(artwork => artwork.slug === "late-afternoon");
 
 function AboutEntry({ entry, locale }: { entry: Entry; locale: Locale }) {
   const idx = locale === "el" ? 1 : 0;
@@ -67,38 +68,46 @@ export default function About({ locale }: { locale: Locale }) {
     { label: ["Group Exhibitions", "Ομαδικές εκθέσεις"], entries: group },
   ];
   return (
-    <main id="content" className="about-page">
-      <header className="about-header">
-        <p className="about-label">{t.aboutArtist}</p>
-        <h1>{t.name}</h1>
-        <p className="about-location">{t.role} · {locale === "el" ? "Ελλάδα" : "Greece"}</p>
-      </header>
-      <nav className="about-nav" aria-label={t.about}>
-        {Object.entries(sectionLabels).map(([id, label]) => <a key={id} href={`#${id}`}>{label[idx]}</a>)}
-      </nav>
-      <section id="about" className="about-section">
-        <h2 className="section-label">{sectionLabels.about[idx]}</h2>
-        <div className="about-text">
-          {biography.map((paragraph) => <p key={paragraph[0]}>{paragraph[idx]}</p>)}
-        </div>
-      </section>
-      <section id="education" className="about-section">
-        <h2 className="section-label">{sectionLabels.education[idx]}</h2>
-        <AboutEntry entry={education} locale={locale} />
-      </section>
-      <section id="exhibitions" className="about-section">
-        <h2 className="section-label">{sectionLabels.exhibitions[idx]}</h2>
-        {exhibitionGroups.map(({ label, entries }, index) => (
-          <div key={label[0]}>
-            <h3 className={index === 0 ? "about-subtitle" : "about-subtitle exhibitions-subtitle"}>{label[idx]}</h3>
-            {entries.map((entry) => <AboutEntry key={String(entry.title)} entry={entry} locale={locale} />)}
+    <main id="content" className="about-page film-about">
+      <section className="about-spread" aria-labelledby="about-title">
+        <div className="about-story">
+          <p className="about-label">{t.aboutArtist}</p>
+          <h1 id="about-title">{t.firstName}<br />{t.lastName}</h1>
+          <div className="about-text">
+            {biography.map(paragraph => <p key={paragraph[0]}>{paragraph[idx]}</p>)}
           </div>
-        ))}
+          <Link href={pageHref(locale, "/contact")} className="about-contact">{t.contact}</Link>
+        </div>
+        {aboutArtwork && (
+          <figure className="about-feature">
+            <Link href={pageHref(locale, `/gallery/${aboutArtwork.collectionSlug}/${aboutArtwork.slug}`)} className="about-image" aria-label={aboutArtwork.title}>
+              <Image src={portfolioImage(aboutArtwork.image)} alt="" fill sizes="(max-width: 800px) 100vw, 45vw" />
+            </Link>
+            <figcaption>{aboutArtwork.title}</figcaption>
+          </figure>
+        )}
       </section>
-      <section id="recognition" className="about-section">
-        <h2 className="section-label">{sectionLabels.recognition[idx]}</h2>
-        <AboutEntry entry={recognition} locale={locale} />
-      </section>
+
+      <details className="artist-cv">
+        <summary>{locale === "el" ? "Σπουδές, εκθέσεις και διακρίσεις" : "Education, exhibitions and recognition"}</summary>
+        <section className="about-section">
+          <h2 className="section-label">{locale === "el" ? "Σπουδές" : "Education"}</h2>
+          <AboutEntry entry={education} locale={locale} />
+        </section>
+        <section className="about-section">
+          <h2 className="section-label">{locale === "el" ? "Εκθέσεις" : "Exhibitions"}</h2>
+          {exhibitionGroups.map(({ label, entries }) => (
+            <div key={label[0]}>
+              <h3 className="about-subtitle">{label[idx]}</h3>
+              {entries.map(entry => <AboutEntry key={String(entry.title)} entry={entry} locale={locale} />)}
+            </div>
+          ))}
+        </section>
+        <section className="about-section">
+          <h2 className="section-label">{locale === "el" ? "Διακρίσεις" : "Recognition"}</h2>
+          <AboutEntry entry={recognition} locale={locale} />
+        </section>
+      </details>
     </main>
   );
 }

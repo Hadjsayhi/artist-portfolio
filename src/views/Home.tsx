@@ -35,7 +35,7 @@ export default function Home({ locale }: { locale: Locale }) {
       <section className="selected-collections" aria-labelledby="selected-collections-title">
         <div className="selected-collections-header">
           <h2 id="selected-collections-title">{t.collections}</h2>
-          <Link href={pageHref(locale, "/gallery")}>{t.allCollections}</Link>
+          <Link href={pageHref(locale, "/collections")}>{t.allCollections}</Link>
         </div>
         <CollectionGrid locale={locale} items={collections.filter(({ slug }) => slug !== "the-kiss")} />
       </section>

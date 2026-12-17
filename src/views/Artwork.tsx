@@ -184,7 +184,7 @@ export default async function Artwork({ params, locale }: ArtworkPageProps & { l
 
 
         <Link
-          href={pageHref(locale, "/gallery")}
+          href={pageHref(locale, "/collections")}
           className="all-collections-link"
         >
           {t.allCollections}

@@ -1,7 +1,6 @@
 import { labels, pageHref, workCount, type Locale } from "@/data/locale";
 import type { Metadata } from "next";
-import Image from "next/image";
-import { portfolioImage } from "@/components/portfolio-image";
+import ArtworkGrid from "@/components/ArtworkGrid";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -80,7 +79,7 @@ export default async function Collection({ params, locale }: CollectionPageProps
       ========================= */}
 
       <header className="collection-header">
-        <Link href={pageHref(locale, "/gallery")} className="back-to-gallery">
+        <Link href={pageHref(locale, "/collections")} className="back-to-gallery">
           ← {t.allCollections}
         </Link>
 
@@ -106,29 +105,7 @@ export default async function Collection({ params, locale }: CollectionPageProps
           COLLECTION ARTWORKS
       ========================= */}
 
-      <div className="collection-grid">
-        {collectionWorks.map((artwork, index) => (
-          <article
-            className="collection-artwork"
-            key={artwork.id}
-          >
-            <Link
-              href={pageHref(locale, `/gallery/${collection.slug}/${artwork.slug}`)}
-              className="collection-artwork-link"
-            >
-              <span className="collection-cover"><Image
-                src={portfolioImage(artwork.image)}
-                alt=""
-                fill
-                sizes="(max-width: 650px) 50vw, 25vw"
-                priority={index === 0}
-              /></span>
-
-              <p>{artwork.title}</p>
-            </Link>
-          </article>
-        ))}
-      </div>
+      <ArtworkGrid items={collectionWorks} locale={locale} />
 
 
       {/* =========================
@@ -160,7 +137,7 @@ export default async function Collection({ params, locale }: CollectionPageProps
         {/* ALL COLLECTIONS */}
 
         <div className="collection-switcher-center">
-          <Link href={pageHref(locale, "/gallery")}>
+          <Link href={pageHref(locale, "/collections")}>
             {t.allCollections}
           </Link>
         </div>
